@@ -66,8 +66,12 @@ from airflow.providers.datalab.operators.datalab import (
     DatalabSegmentOperator,
 )
 from airflow.providers.datalab.triggers.datalab import DatalabPipelineTrigger, DatalabRequestTrigger
-from airflow.sdk.io import attach
-from airflow.sdk.io.store import _STORE_CACHE
+
+try:
+    from airflow.sdk.io import attach
+    from airflow.sdk.io.store import _STORE_CACHE
+except ImportError:  # Airflow 2
+    from airflow.io.store import _STORE_CACHE, attach
 
 from tests_common.test_utils.version_compat import AIRFLOW_V_3_3_PLUS
 
